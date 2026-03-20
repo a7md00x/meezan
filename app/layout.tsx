@@ -6,7 +6,7 @@ import { Footer } from '@/components/layout/Footer';
 import { LanguageProvider } from '@/components/layout/LanguageProvider';
 import { HelpDrawer } from '@/components/ui/HelpDrawer';
 import { OnboardingOverlay } from '@/components/ui/OnboardingOverlay';
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const jakarta = Plus_Jakarta_Sans({
