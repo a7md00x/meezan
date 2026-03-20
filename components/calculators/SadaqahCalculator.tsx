@@ -15,6 +15,7 @@ interface SadaqahForm {
   kaffarahType: 'oath' | 'zihar' | 'fast';
   dailyMealCost: number;
   missedFasts: number;
+  mealsPerDay: number;
   fidyaPerFast: number;
   monthlyIncome: number;
   charityGoalPct: number;
@@ -28,6 +29,7 @@ export function SadaqahCalculator() {
     defaultValues: {
       kaffarahType: 'oath',
       dailyMealCost: 8,
+      mealsPerDay: 2, 
       missedFasts: 0,
       fidyaPerFast: 15, 
       monthlyIncome: 4000,
