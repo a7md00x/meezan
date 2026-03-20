@@ -15,7 +15,7 @@ interface SadaqahForm {
   kaffarahType: 'oath' | 'zihar' | 'fast';
   dailyMealCost: number;
   missedFasts: number;
-  mealsPerDay: number;
+  mealsPerDay: 2;
   fidyaPerFast: number;
   monthlyIncome: number;
   charityGoalPct: number;
