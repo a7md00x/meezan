@@ -462,7 +462,7 @@ export function ZakatCalculator() {
                              
                              <div className="mt-6">
                                 <p className="text-xs text-text-muted italic opacity-80">
-                                   *Hijri-adjusted figure: {currency} {(result.zakatAmount * (365.25 / 354)).toLocaleString(undefined, {maximumFractionDigits: 2})} (2.577%). Standard is 2.5% — this is for reference only if you pay Zakat based on a solar (Gregorian) calendar year.
+                                   *Hijri-adjusted figure: {currency} {(result.zakatAmount ?? 0) * (365.25 / 354)).toLocaleString(undefined, {maximumFractionDigits: 2})} (2.577%). Standard is 2.5% — this is for reference only if you pay Zakat based on a solar (Gregorian) calendar year.
                                 </p>
                              </div>
                          </div>
