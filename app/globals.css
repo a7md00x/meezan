@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary - Deep Rich Forest/Emerald */
+  --color-emerald-950: #022c22;   /* Very dark forest (new depth) */
+  --color-emerald-900: #064e3b;   /* darkest bg */
+  --color-emerald-800: #065f46;   /* card bg */
+  --color-emerald-700: #047857;   /* border / divider */
+  --color-emerald-600: #059669;   /* subtle surface */
+  --color-emerald-500: #10b981;   /* mid emerald */
+  --color-emerald-400: #34d399;   /* interactive hover */
+  --color-emerald-300: #6ee7b7;   /* light accent */
+
+  /* Secondary/Accents - Teal & Amber */
+  --color-teal-600: #0d9488;      /* teal accent */
+  --color-gold-600: #b45309;      /* deep gold */
+  --color-gold-500: #d97706;      /* primary gold */
+  --color-gold-400: #f59e0b;      /* active gold */
+  --color-gold-300: #fbbf24;      /* light gold */
+  --color-gold-100: #fef3c7;      /* gold tint / highlight bg */
+
+  /* Neutral - Pearl White */
+  --color-beige-900: #022c22;     /* dark neutral */
+  --color-beige-100: #f0fdf4;     /* light green tint bg */
+  --color-beige-50:  #ffffff;     /* near-white */
+
+  /* Semantic */
+  --color-bg:        #022c22;     /* page background */
+  --color-surface:   #064e3b;     /* card / panel */
+  --color-border:    #047857;     /* borders */
+  --color-text:      #f0fdf4;     /* primary text */
+  --color-text-muted:#a7f3d0;     /* secondary text */
+  --color-gold:      #f59e0b;     /* gold accent */
+  --color-success:   #34d399;     /* positive result */
+  --color-warning:   #f59e0b;     /* warning */
+  --color-error:     #ef4444;     /* error */
+
+  /* Scale */
+  --text-xs:   0.69rem;
+  --text-sm:   0.85rem;
+  --text-base: 1rem;
+  --text-md:   1.1rem;
+  --text-lg:   1.25rem;
+  --text-xl:   1.5rem;
+  --text-2xl:  2rem;
+  --text-3xl:  2.5rem;
+  --text-4xl:  3.5rem;
+
+  /* Spacing & Radius */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Support iOS safe areas (notch, Dynamic Island, home indicator) */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(245, 158, 11, 0.08), transparent 35%),
+    radial-gradient(circle at 85% 10%, rgba(52, 211, 153, 0.06), transparent 35%),
+    radial-gradient(circle at 50% 80%, rgba(13, 148, 136, 0.06), transparent 40%);
+  background-attachment: fixed;
+  /* Reserve space for the iOS home indicator at the bottom */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Eliminate 300ms tap delay across all interactive elements */
+button,
+a,
+[role="button"],
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* iOS momentum (inertia) scrolling for scrollable containers */
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* On touch-only devices, remove sticky hover states that look broken */
+@media (hover: none) and (pointer: coarse) {
+  a:hover,
+  button:hover {
+    /* Reset hover to non-hover state so nothing gets "stuck" visually */
+    opacity: 1;
+  }
+}
+
+.pattern-bg {
+  position: relative;
+}
+
+.card-glow {
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5), inset 0 0 20px -5px rgba(245, 158, 11, 0.08);
+}
+
+.card-border-decorative {
+  position: relative;
+  background: linear-gradient(to bottom right, var(--color-emerald-800), var(--color-emerald-900));
+}
+.card-border-decorative::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(245, 158, 11, 0.4), rgba(52, 211, 153, 0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Arabic typography overrides when rtl is applied */
+[dir="rtl"] {
+  /* Amiri for display text, Tajawal for body */
+  --font-body: var(--font-arabic), "Noto Naskh Arabic", serif;
+  --font-display: var(--font-arabic-display), var(--font-arabic), serif;
+  --font-mono: var(--font-arabic), monospace;
+  
+  font-family: var(--font-body);
+  font-size: 106%; /* Toned down from 115% */
+  line-height: 1.7; /* Toned down from 2.1 */
+  letter-spacing: 0;
+}
+
+/* Utility for hero/decorative Arabic text: Amiri classical Naskh */
+.font-arabic-hero {
+  font-family: var(--font-arabic-display), serif;
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+/* Utility for badge/label Arabic text: Reem Kufi geometric Kufic */
+.font-arabic-badge {
+  font-family: var(--font-arabic-decorative), sans-serif;
+  letter-spacing: 0.04em;
+}
